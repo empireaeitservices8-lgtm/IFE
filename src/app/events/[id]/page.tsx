@@ -103,20 +103,20 @@ async function getEvent(id: string): Promise<EventView | undefined> {
       fullDescription: dbEvent.description,
       highlights: dbEvent.highlights
         ? dbEvent.highlights
-            .split(/\r?\n/)
-            .map((line) => line.replace(/^[-*•\s]+/, "").trim())
-            .filter(Boolean)
+          .split(/\r?\n/)
+          .map((line) => line.replace(/^[-*•\s]+/, "").trim())
+          .filter(Boolean)
         : [
-            "Curated international showcase",
-            "Reserved seating & VIP hospitality",
-            "Official digital ticket with QR verification",
-            "Exclusive IFE experience",
-          ],
+          "Curated international showcase",
+          "Reserved seating & VIP hospitality",
+          "Official digital ticket with QR verification",
+          "Exclusive IFE experience",
+        ],
       rules: dbEvent.rules
         ? dbEvent.rules
-            .split(/\r?\n/)
-            .map((line) => line.replace(/^\d+[.)]\s*/, "").trim())
-            .filter(Boolean)
+          .split(/\r?\n/)
+          .map((line) => line.replace(/^\d+[.)]\s*/, "").trim())
+          .filter(Boolean)
         : [],
       schedule: [
         { time: "Doors Open", title: "Guest Registration & Red Carpet" },
@@ -127,10 +127,7 @@ async function getEvent(id: string): Promise<EventView | undefined> {
         id: t.id,
         name: t.name,
         price: `₹${Number(t.price).toLocaleString("en-IN")}`,
-        tag:
-          t.availableQuantity > 0
-            ? `${t.availableQuantity} left`
-            : "Sold Out",
+        tag: t.availableQuantity > 0 ? "" : "Sold Out",
         availableQuantity: t.availableQuantity,
       })),
     };
@@ -369,9 +366,11 @@ export default async function EventDetailsPage({ params }: PageProps) {
                             <p className="text-sm font-medium text-white">
                               {pass.name}
                             </p>
-                            <p className="text-[11px] text-white/45">
-                              {pass.tag}
-                            </p>
+                            {pass.tag && (
+                              <p className="text-[11px] text-white/45">
+                                {pass.tag}
+                              </p>
+                            )}
                           </div>
                           <span className="text-sm font-semibold text-[#D4AF6A]">
                             {pass.price}

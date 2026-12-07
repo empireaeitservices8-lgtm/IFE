@@ -141,11 +141,10 @@ export default function TicketSelector({
                 return (
                   <div
                     key={ticket.id}
-                    className={`rounded-sm border p-4 transition duration-200 md:p-5 ${
-                      isSelected
+                    className={`rounded-sm border p-4 transition duration-200 md:p-5 ${isSelected
                         ? "border-[#D4AF6A] bg-[#D4AF6A]/[0.06]"
                         : "border-white/10 bg-[#111111] hover:border-white/25"
-                    }`}
+                      }`}
                   >
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                       <div className="flex-1">
@@ -153,14 +152,10 @@ export default function TicketSelector({
                           <h3 className="font-[var(--font-playfair)] text-lg md:text-xl">
                             {ticket.name}
                           </h3>
-                          {isSoldOut ? (
-                            <span className="border border-red-500/40 px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-red-400">
-                              SOLD OUT
-                            </span>
-                          ) : (
-                            <span className="border border-[#D4AF6A]/40 px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-[#D4AF6A]">
-                              {ticket.availableQuantity} LEFT
-                            </span>
+                            { isSoldOut && (
+                              <span className="border border-red-500/40 px-2 py-0.5 text-[9px] font-bold tracking-[0.18em] text-red-400">
+                                SOLD OUT
+                              </span>
                           )}
                         </div>
 
