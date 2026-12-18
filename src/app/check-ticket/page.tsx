@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import Link from "next/link";
 import {
   FiArrowRight,
@@ -191,9 +192,7 @@ export default function CheckTicketPage() {
                 </p>
                 <p className="flex items-center gap-2">
                   <FiMapPin size={14} className="text-[#D4AF6A]" />
-                  {booking.event.venue
-                    ? `${booking.event.venue.name}, ${booking.event.venue.city}`
-                    : "Venue TBA"}
+                  {formatVenueLocation(booking.event.venue, "Venue TBA")}
                 </p>
               </div>
 

@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import Hero from "@/components/home/Hero";
@@ -99,9 +100,7 @@ export default async function Home() {
             month: "short",
             year: "numeric",
           }),
-          venue: galaSource.venue
-            ? `${galaSource.venue.name}, ${galaSource.venue.city}`
-            : "Venue to be announced",
+          venue: formatVenueLocation(galaSource.venue),
           price:
             galaMinPrice !== null
               ? `Passes from ₹${galaMinPrice.toLocaleString("en-IN")}`
@@ -130,9 +129,7 @@ export default async function Home() {
           month: "short",
           year: "numeric",
         }),
-        venue: first.venue
-          ? `${first.venue.name}, ${first.venue.city}`
-          : "Venue to be announced",
+        venue: formatVenueLocation(first.venue),
         price:
           firstMinPrice !== null
             ? `Passes from ₹${firstMinPrice.toLocaleString("en-IN")}`
@@ -157,9 +154,7 @@ export default async function Home() {
             month: "short",
             year: "numeric",
           }),
-          location: ev.venue
-            ? `${ev.venue.name}, ${ev.venue.city}`
-            : "Venue TBA",
+          location: formatVenueLocation(ev.venue, "Venue TBA"),
           price: ev.isComingSoon
             ? "Coming Soon"
             : minPrice !== null

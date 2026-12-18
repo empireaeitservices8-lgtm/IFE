@@ -1,5 +1,6 @@
 "use client";
 
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { FiArrowUpRight, FiCalendar, FiMapPin } from "react-icons/fi";
@@ -150,9 +151,7 @@ export default function EventExplorer() {
                 month: "short",
                 year: "numeric",
               }),
-              location: ev.venue
-                ? `${ev.venue.name}, ${ev.venue.city}`
-                : "Venue TBA",
+              location: formatVenueLocation(ev.venue, "Venue TBA"),
               price: ev.isComingSoon
                 ? "Coming Soon"
                 : minPrice !== null

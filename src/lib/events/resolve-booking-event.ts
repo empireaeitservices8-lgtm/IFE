@@ -1,4 +1,5 @@
 import { getEventByIdOrSlug } from "@/services/event.service";
+import { formatVenueLocation } from "@/lib/events/format-venue";
 
 export interface ResolvedBookingTicket {
   id: string;
@@ -38,9 +39,7 @@ export async function resolveBookingEvent(
         minute: "2-digit",
         timeZone: "Asia/Kolkata",
       }),
-      venue: dbEvent.venue
-        ? `${dbEvent.venue.name}, ${dbEvent.venue.city}`
-        : "Venue to be announced",
+      venue: formatVenueLocation(dbEvent.venue),
       isComingSoon: Boolean(dbEvent.isComingSoon),
       ticketTypes: (dbEvent.ticketTypes || []).map((t) => ({
         id: t.id,

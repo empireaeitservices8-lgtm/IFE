@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import Link from "next/link";
 import {
   FiArrowRight,
@@ -97,9 +98,7 @@ export default function HomeEventPopup({
             month: "short",
             year: "numeric",
           }),
-          venue: item.venue
-            ? `${item.venue.name}, ${item.venue.city}`
-            : "Venue to be announced",
+          venue: formatVenueLocation(item.venue),
         });
       })
       .catch(() => {});

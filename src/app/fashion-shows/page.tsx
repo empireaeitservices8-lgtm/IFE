@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -146,9 +147,7 @@ export default async function FashionShowsPage() {
                   "en-IN",
                   { day: "2-digit", month: "short", year: "numeric" }
                 );
-                const venueLabel = ev.venue
-                  ? `${ev.venue.name}, ${ev.venue.city}`
-                  : "Venue TBA";
+                const venueLabel = formatVenueLocation(ev.venue, "Venue TBA");
                 const minPrice = ev.ticketTypes?.length
                   ? Math.min(...ev.ticketTypes.map((t) => Number(t.price)))
                   : null;

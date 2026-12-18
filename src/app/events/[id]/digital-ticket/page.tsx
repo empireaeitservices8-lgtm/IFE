@@ -1,3 +1,4 @@
+import { formatVenueLocation } from "@/lib/events/format-venue";
 import { notFound } from "next/navigation";
 import DigitalTicket, {
   type DigitalTicketInitialBooking,
@@ -55,9 +56,7 @@ export default async function DigitalTicketPage({
           month: "short",
           year: "numeric",
         }),
-        venue: booking.event.venue
-          ? `${booking.event.venue.name}, ${booking.event.venue.city}`
-          : "Venue to be announced",
+        venue: formatVenueLocation(booking.event.venue),
       };
 
       const passes: DigitalTicketInitialBooking["passes"] = [];

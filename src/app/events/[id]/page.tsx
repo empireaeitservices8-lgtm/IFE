@@ -13,6 +13,7 @@ import {
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { getEventByIdOrSlug } from "@/services/event.service";
+import { formatVenueLocation } from "@/lib/events/format-venue";
 
 export const dynamic = "force-dynamic";
 
@@ -85,9 +86,7 @@ async function getEvent(id: string): Promise<EventView | undefined> {
         minute: "2-digit",
         timeZone: "Asia/Kolkata",
       })}`,
-      location: dbEvent.venue
-        ? `${dbEvent.venue.name}, ${dbEvent.venue.city}`
-        : "Venue to be announced",
+      location: formatVenueLocation(dbEvent.venue),
       price: dbEvent.isComingSoon
         ? "Coming Soon"
         : minPrice !== null
